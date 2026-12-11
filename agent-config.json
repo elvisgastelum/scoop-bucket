@@ -1,0 +1,40 @@
+{
+    "version": "0.30.0",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/elvisgastelum/agent-config/releases/download/v0.30.0/agent-config_0.30.0_windows_amd64.zip",
+            "bin": [
+                "agi.exe",
+                "agi-hook-shim.exe"
+            ],
+            "hash": "49d02b4937d9be52bd3b8ea7e85b5480b1c237169efe56f38800842181dd1e87"
+        },
+        "arm64": {
+            "url": "https://github.com/elvisgastelum/agent-config/releases/download/v0.30.0/agent-config_0.30.0_windows_arm64.zip",
+            "bin": [
+                "agi-hook-shim.exe",
+                "agi.exe"
+            ],
+            "hash": "be9c4c10a4d182611d8dbcf34fad48d544bf780075c8626b6620cc0dd38765d9"
+        }
+    },
+    "homepage": "https://github.com/elvisgastelum/agent-config",
+    "license": "MIT",
+    "description": "Install and manage agent configuration for Claude Code, Codex and other runtimes",
+    "post_install": [
+        "$agiDataRoot = if ($env:XDG_DATA_HOME) { $env:XDG_DATA_HOME } else { Join-Path $env:USERPROFILE '.local\\share' }",
+        "$agiBin = Join-Path $agiDataRoot 'agent-config\\bin'",
+        "New-Item -ItemType Directory -Force -Path $agiBin | Out-Null",
+        "$agiLauncher = Join-Path $agiBin 'agi.exe'",
+        "$agiShim = Join-Path $dir 'agi-hook-shim.exe'",
+        "if (-not (Test-Path -LiteralPath $agiLauncher) -or (Get-FileHash -LiteralPath $agiLauncher).Hash -ne (Get-FileHash -LiteralPath $agiShim).Hash) {",
+        "  Remove-Item -LiteralPath \"$agiLauncher.old\" -Force -ErrorAction SilentlyContinue",
+        "  if (Test-Path -LiteralPath $agiLauncher) { Move-Item -LiteralPath $agiLauncher -Destination \"$agiLauncher.old\" -Force }",
+        "  Copy-Item -LiteralPath $agiShim -Destination $agiLauncher -Force",
+        "  Remove-Item -LiteralPath \"$agiLauncher.old\" -Force -ErrorAction SilentlyContinue",
+        "}",
+        "[System.IO.File]::WriteAllText((Join-Path $agiBin 'agi.target'), (Join-Path $dir 'agi.exe') + \"`n\")",
+        "Write-Host 'If this machine has a TypeScript agent-config install, finish the upgrade once with:'",
+        "Write-Host ('  ' + (Join-Path $dir 'agi.exe') + ' finish-upgrade')"
+    ]
+}
