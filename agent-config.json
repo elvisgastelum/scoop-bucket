@@ -1,21 +1,21 @@
 {
-    "version": "0.38.0",
+    "version": "0.39.0",
     "architecture": {
         "64bit": {
-            "url": "https://github.com/elvisgastelum/agent-config/releases/download/v0.38.0/agent-config_0.38.0_windows_amd64.zip",
-            "bin": [
-                "agi.exe",
-                "agi-hook-shim.exe"
-            ],
-            "hash": "8357c97998e3d6fe1751d49349883135b29fa16fbbe3eb2fb3813b0121a98bee"
-        },
-        "arm64": {
-            "url": "https://github.com/elvisgastelum/agent-config/releases/download/v0.38.0/agent-config_0.38.0_windows_arm64.zip",
+            "url": "https://github.com/elvisgastelum/agent-config/releases/download/v0.39.0/agent-config_0.39.0_windows_amd64.zip",
             "bin": [
                 "agi-hook-shim.exe",
                 "agi.exe"
             ],
-            "hash": "43f5a72e33bf3d99497f1e5c4dd5d3e0a383e7d9166654ac44c9385d2bd8f186"
+            "hash": "73bc96c5efeb42c6a554c3bf2db6b167b43ccf49d1a88fffa09b4b7113c94ce5"
+        },
+        "arm64": {
+            "url": "https://github.com/elvisgastelum/agent-config/releases/download/v0.39.0/agent-config_0.39.0_windows_arm64.zip",
+            "bin": [
+                "agi-hook-shim.exe",
+                "agi.exe"
+            ],
+            "hash": "bfdc85f209ee2a5b5cf197739d67c470eb311732d188ded2864a91f606ec3ffc"
         }
     },
     "homepage": "https://github.com/elvisgastelum/agent-config",
